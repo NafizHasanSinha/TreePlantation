@@ -1,0 +1,258 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // UI Colors based on your images
+    const Color primaryGreen = Color(0xFF00A844);
+    const Color lightGreenBg = Color(0xFFE8F5E9);
+    const Color textGrey = Color(0xFF757575);
+    const Color titleBlue = Color(0xFF002B49);
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      body: Column(
+        children: [
+          // --- Upper Green Header Section ---
+          Container(
+            padding: const EdgeInsets.only(
+              top: 60,
+              left: 20,
+              right: 20,
+              bottom: 30,
+            ),
+            decoration: const BoxDecoration(
+              color: primaryGreen,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(30),
+                bottomRight: Radius.circular(30),
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        const CircleAvatar(
+                          backgroundColor: Color(0xFF4CAF50),
+                          child: Icon(Icons.eco, color: Colors.white),
+                        ),
+                        const SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "GreenGrow",
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              "Plant Management",
+                              style: GoogleFonts.poppins(
+                                color: Colors.white.withOpacity(0.9),
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const CircleAvatar(
+                      backgroundColor: Color(0xFF4CAF50),
+                      child: Icon(Icons.person_outline, color: Colors.white),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 25),
+                // Search Bar
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: "Search plants, flowers, trees",
+                    hintStyle: GoogleFonts.poppins(
+                      color: textGrey,
+                      fontSize: 15,
+                    ),
+                    prefixIcon: const Icon(Icons.search, color: textGrey),
+                    filled: true,
+                    fillColor: const Color(0xFFF1F3F4),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // --- Plant Tools Grid Section ---
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Plant Tools",
+                    style: GoogleFonts.poppins(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: titleBlue,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 15,
+                    mainAxisSpacing: 15,
+                    childAspectRatio: 0.85,
+                    children: [
+                      _buildToolCard(
+                        "Plant Identifier",
+                        "Plantation Tracking",
+                        Icons.eco,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Disease Identifier",
+                        "Plant Health Check",
+                        Icons.bug_report_outlined,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Light Meter",
+                        "Care Support",
+                        Icons.wb_sunny_outlined,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Water Reminder",
+                        "Irrigation Alert",
+                        Icons.opacity,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Toxicity Identifier",
+                        "Safety & Care",
+                        Icons.security_outlined,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Weed Identification",
+                        "Growth Monitoring",
+                        Icons.local_florist_outlined,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Growth Update",
+                        "Progress Record",
+                        Icons.trending_up,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Leaderboard",
+                        "Community Contribution",
+                        Icons.bar_chart,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Environment Dashboard",
+                        "Impact Statistics",
+                        Icons.park_outlined,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Ask Botanist",
+                        "Admin Verification",
+                        Icons.chat_bubble_outline,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                      _buildToolCard(
+                        "Browse by Category",
+                        "Explore plant types",
+                        Icons.grid_view_rounded,
+                        lightGreenBg,
+                        primaryGreen,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildToolCard(
+    String title,
+    String subtitle,
+    IconData icon,
+    Color bgColor,
+    Color iconColor,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Icon(icon, color: iconColor, size: 30),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF002B49),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600]),
+          ),
+        ],
+      ),
+    );
+  }
+}
