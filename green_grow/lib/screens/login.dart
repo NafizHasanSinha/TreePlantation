@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 // Importing screens for navigation
 import 'package:green_grow/screens/signup.dart';
 import 'package:green_grow/screens/admin_login.dart';
-import 'package:green_grow/screens/home.dart'; // [CITE: Your previous request for Home Screen]
+import 'package:green_grow/user/home.dart'; // [CITE: Your previous request for Home Screen]
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

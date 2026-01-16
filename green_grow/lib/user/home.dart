@@ -1,12 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+// Import gulo oboshoy file structure onujayi check kore niben
+import 'package:green_grow/user/add_tree.dart';
+import 'package:green_grow/user/ask_botanist.dart';
+import 'package:green_grow/user/browse_category.dart';
+import 'package:green_grow/user/growth_update.dart';
+import 'package:green_grow/user/leaderboard_screen.dart';
+import 'package:green_grow/user/light_meter.dart';
+import 'package:green_grow/user/profile.dart';
+import 'package:green_grow/user/care_guideline.dart';
+import 'package:green_grow/user/toxicity_identifier.dart';
+import 'package:green_grow/user/water_reminder.dart';
+import 'package:green_grow/user/weed_identification.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // UI Colors based on your images
+    // UI Colors based on the GreenGrow design
     const Color primaryGreen = Color(0xFF00A844);
     const Color lightGreenBg = Color(0xFFE8F5E9);
     const Color textGrey = Color(0xFF757575);
@@ -57,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                             Text(
                               "Plant Management",
                               style: GoogleFonts.poppins(
-                                color: Colors.white.withOpacity(0.9),
+                                color: Colors.white.withValues(alpha: 0.9),
                                 fontSize: 14,
                               ),
                             ),
@@ -65,9 +77,22 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const CircleAvatar(
-                      backgroundColor: Color(0xFF4CAF50),
-                      child: Icon(Icons.person_outline, color: Colors.white),
+
+                    // --- Profile Navigation Button ---
+                    InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfileScreen(),
+                          ),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(25),
+                      child: const CircleAvatar(
+                        backgroundColor: Color(0xFF4CAF50),
+                        child: Icon(Icons.person_outline, color: Colors.white),
+                      ),
                     ),
                   ],
                 ),
@@ -117,26 +142,54 @@ class HomeScreen extends StatelessWidget {
                     mainAxisSpacing: 15,
                     childAspectRatio: 0.85,
                     children: [
+                      // --- Plant Identifier (Connects to AddTreeScreen) ---
                       _buildToolCard(
                         "Plant Identifier",
                         "Plantation Tracking",
                         Icons.eco,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AddTreeScreen(),
+                            ),
+                          );
+                        },
                       ),
+
+                      // --- Disease Identifier (Connects to CareGuidelineScreen) ---
                       _buildToolCard(
                         "Disease Identifier",
                         "Plant Health Check",
                         Icons.bug_report_outlined,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const CareGuidelineScreen(),
+                            ),
+                          );
+                        },
                       ),
+
                       _buildToolCard(
                         "Light Meter",
                         "Care Support",
                         Icons.wb_sunny_outlined,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LightMeterScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Water Reminder",
@@ -144,6 +197,14 @@ class HomeScreen extends StatelessWidget {
                         Icons.opacity,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const WaterReminderScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Toxicity Identifier",
@@ -151,6 +212,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.security_outlined,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const ToxicityIdentifierScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Weed Identification",
@@ -158,6 +228,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.local_florist_outlined,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const WeedIdentificationScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Growth Update",
@@ -165,6 +244,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.trending_up,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const GrowthUpdateScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Leaderboard",
@@ -172,13 +260,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.bar_chart,
                         lightGreenBg,
                         primaryGreen,
-                      ),
-                      _buildToolCard(
-                        "Environment Dashboard",
-                        "Impact Statistics",
-                        Icons.park_outlined,
-                        lightGreenBg,
-                        primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const LeaderboardScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Ask Botanist",
@@ -186,6 +276,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.chat_bubble_outline,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const AskBotanistScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildToolCard(
                         "Browse by Category",
@@ -193,6 +292,15 @@ class HomeScreen extends StatelessWidget {
                         Icons.grid_view_rounded,
                         lightGreenBg,
                         primaryGreen,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const BrowseCategoryScreen(),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -205,53 +313,65 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  // Updated Tool Card Widget with InkWell for Ripple Effect
   Widget _buildToolCard(
     String title,
     String subtitle,
     IconData icon,
     Color bgColor,
-    Color iconColor,
-  ) {
+    Color iconColor, {
+    VoidCallback? onTap,
+  }) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Icon(icon, color: iconColor, size: 30),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: bgColor,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(icon, color: iconColor, size: 30),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF002B49),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 11,
+                  color: Colors.grey[600],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFF002B49),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(fontSize: 11, color: Colors.grey[600]),
-          ),
-        ],
+        ),
       ),
     );
   }
