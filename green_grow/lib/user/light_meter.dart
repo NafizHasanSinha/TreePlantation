@@ -6,9 +6,7 @@ class LightMeterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Design consistency maintain korar jonno exact colors
     const Color primaryGreen = Color(0xFF00A844);
-    const Color lightGreenBg = Color(0xFFE8F5E9);
     const Color titleBlue = Color(0xFF002B49);
     const Color bodyGrey = Color(0xFF616161);
     const Color scaffoldBg = Color(0xFFF8F9FA);
@@ -81,7 +79,7 @@ class LightMeterScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                         ),
                       ],
@@ -154,7 +152,7 @@ class LightMeterScreen extends StatelessWidget {
 
                   const SizedBox(height: 15),
 
-                  // --- Pro Tips Section (Same design as image) ---
+                  // --- Pro Tips Section ---
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
@@ -216,7 +214,7 @@ class LightMeterScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10),
         ],
       ),
       child: Row(

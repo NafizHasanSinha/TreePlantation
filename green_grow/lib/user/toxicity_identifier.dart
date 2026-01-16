@@ -6,12 +6,7 @@ class ToxicityIdentifierScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Exact Colors from your provided images
     const Color primaryGreen = Color(0xFF00A844);
-    const Color titleBlue = Color(0xFF002B49);
-    const Color bodyGrey = Color(0xFF616161);
-    const Color lightGreenBg = Color(0xFFE8F5E9);
-    const Color warningYellowBg = Color(0xFFFFF9C4);
     const Color warningBorder = Color(0xFFFBC02D);
 
     return Scaffold(
@@ -97,7 +92,7 @@ class ToxicityIdentifierScreen extends StatelessWidget {
                           "Learn to distinguish between safe and poisonous plants to protect yourself and your pets.",
                           style: GoogleFonts.poppins(
                             fontSize: 13,
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withValues(alpha: 0.9),
                           ),
                         ),
                       ],
@@ -106,7 +101,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // --- Card: What is Plant Toxicity? ---
                   _buildDetailedCard(
                     title: "What is Plant Toxicity?",
                     description:
@@ -116,7 +110,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
 
                   const SizedBox(height: 15),
 
-                  // --- Card: Identification Methods ---
                   _buildListCard(
                     title: "Identification Methods",
                     icon: Icons.search_outlined,
@@ -130,7 +123,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
 
                   const SizedBox(height: 15),
 
-                  // --- Card: Tools Required (Grid Style) ---
                   _buildToolGridCard(
                     title: "Safety Tools",
                     icon: Icons.construction_outlined,
@@ -144,14 +136,16 @@ class ToxicityIdentifierScreen extends StatelessWidget {
 
                   const SizedBox(height: 15),
 
-                  // --- Warning/Safety Box (Yellowish) ---
+                  // --- Warning Box ---
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFFDE7),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: warningBorder.withOpacity(0.5)),
+                      border: Border.all(
+                        color: warningBorder.withValues(alpha: 0.5),
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,7 +189,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
     );
   }
 
-  // --- Helper: Detailed Info Card ---
   Widget _buildDetailedCard({
     required String title,
     required String description,
@@ -207,7 +200,11 @@ class ToxicityIdentifierScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          // Fixed: Removed 'const' because withValues() is not a constant
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+          ),
         ],
       ),
       child: Row(
@@ -251,7 +248,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
     );
   }
 
-  // --- Helper: List Card (For Identification Methods) ---
   Widget _buildListCard({
     required String title,
     required IconData icon,
@@ -263,7 +259,11 @@ class ToxicityIdentifierScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          // Fixed: Removed 'const'
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+          ),
         ],
       ),
       child: Row(
@@ -325,7 +325,6 @@ class ToxicityIdentifierScreen extends StatelessWidget {
     );
   }
 
-  // --- Helper: Tool Grid Card ---
   Widget _buildToolGridCard({
     required String title,
     required IconData icon,
@@ -337,7 +336,11 @@ class ToxicityIdentifierScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
+          // Fixed: Removed 'const'
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+          ),
         ],
       ),
       child: Column(
@@ -388,4 +391,3 @@ class ToxicityIdentifierScreen extends StatelessWidget {
     );
   }
 }
-

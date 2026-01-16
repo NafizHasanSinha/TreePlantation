@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:green_grow/admin/admin_home.dart';
 
 class AdminLoginScreen extends StatelessWidget {
   const AdminLoginScreen({super.key});
@@ -107,7 +108,9 @@ class AdminLoginScreen extends StatelessWidget {
                           elevation: 0,
                         ),
                         onPressed: () {
-                          // Implement Admin Login Logic
+                          Navigator.push(context, 
+                            MaterialPageRoute(builder: (context) => const AdminHomeScreen())
+                          );
                         },
                         child: Text(
                           "Login as Admin",
