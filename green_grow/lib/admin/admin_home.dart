@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:green_grow/admin/new_verify.dart';
+import 'package:green_grow/admin/growth_updates.dart';
+import 'package:green_grow/admin/new_tree_page.dart';
+import 'package:green_grow/admin/overall_statistics.dart';
+import 'package:green_grow/admin/total_contribution.dart';
+import 'package:green_grow/admin/verification_interface.dart';
+import 'package:green_grow/admin/view_dashboard.dart';
 import 'package:green_grow/screens/login.dart';
 
 class AdminHomeScreen extends StatelessWidget {
@@ -7,10 +14,8 @@ class AdminHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryGreen = Color(0xFF00A844); // Exact UI Green
-    const Color iconBgColor = Color(
-      0xFFE8F5E9,
-    ); // Light green for icon background
+    const Color primaryGreen = Color(0xFF00A844);
+    const Color iconBgColor = Color(0xFFE8F5E9);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
@@ -63,12 +68,13 @@ class AdminHomeScreen extends StatelessWidget {
                 // Logout Button
                 ElevatedButton(
                   onPressed: () {
-                     Navigator.pushAndRemoveUntil(
+                    Navigator.pushAndRemoveUntil(
                       context,
-                      MaterialPageRoute(builder: (context) => const LoginScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const LoginScreen(),
+                      ),
                       (route) => false,
                     );
-                    print("Logout");
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white24,
@@ -91,7 +97,7 @@ class AdminHomeScreen extends StatelessWidget {
 
           const SizedBox(height: 25),
 
-          // --- Admin Tools Section ---
+          //  Admin Tools Section
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -121,6 +127,14 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "Pending verifications",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const NewVerifyScreen(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
@@ -129,6 +143,15 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "Review submissions",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const GrowthUpdatesScreen(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
@@ -137,6 +160,14 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "New plantations",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const NewTreePage(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
@@ -145,6 +176,14 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "User summary",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const TotalContributionScreen(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
@@ -153,6 +192,14 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "Approve/Reject",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const VerificationInterfaceScreen(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
@@ -161,15 +208,32 @@ class AdminHomeScreen extends StatelessWidget {
                           subtitle: "Environmental stats",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ViewDashboardScreen(),
+                              ),
+                            );
+                          },
                         ),
                         _buildAdminCard(
                           context,
-                          icon: Icons.bar_chart_outlined,
+                          icon: Icons.bar_chart_rounded,
                           title: "Overall Statistics",
                           subtitle: "System analytics",
                           iconColor: primaryGreen,
                           bgColor: iconBgColor,
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const OverallStatisticsScreen(),
+                              ),
+                            );
+                          },
                         ),
+                        
                       ],
                     ),
                   ),
@@ -182,7 +246,7 @@ class AdminHomeScreen extends StatelessWidget {
     );
   }
 
-  // --- Helper Widget for Grid Cards ---
+  // --- Helper Widget (Updated with InkWell for click effect) ---
   Widget _buildAdminCard(
     BuildContext context, {
     required IconData icon,
@@ -190,48 +254,58 @@ class AdminHomeScreen extends StatelessWidget {
     required String subtitle,
     required Color iconColor,
     required Color bgColor,
+    VoidCallback? onTap,
   }) {
     return Container(
-      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03), // Error fixed
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(15),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: bgColor,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Icon(icon, color: iconColor, size: 30),
+                ),
+                const SizedBox(height: 15),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF002B49),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+                ),
+              ],
             ),
-            child: Icon(icon, color: iconColor, size: 30),
           ),
-          const SizedBox(height: 15),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF002B49),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 11, color: Colors.grey),
-          ),
-        ],
+        ),
       ),
     );
   }
